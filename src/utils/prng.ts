@@ -24,16 +24,6 @@ export function mulberry32(seed: number): RngFn {
     };
 }
 
-export function cryptoRandom(): number {
-    const cryptoObj = globalThis.crypto;
-    if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
-        const buf = new Uint32Array(1);
-        cryptoObj.getRandomValues(buf);
-        return buf[0] / 4294967296;
-    }
-    return Math.random();
-}
-
 export function cryptoRandomUint32(): number {
     const cryptoObj = globalThis.crypto;
     if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
@@ -47,19 +37,16 @@ export function cryptoRandomUint32(): number {
 export function createRng(
     seedInput: unknown,
     props: Record<string, any>
-): { rng: RngFn; isSeeded: boolean; seedInt?: number } {
-    if (seedInput !== undefined && seedInput !== null && seedInput !== '') {
-        if (typeof seedInput === 'number' || typeof seedInput === 'string') {
-            const seedInt = hashSeed(seedInput);
-            return { rng: mulberry32(seedInt), isSeeded: true, seedInt };
-        }
-    }
-    if (Boolean(props.useSeed)) {
+): { rng: RngFn; seedInt: number } {
+    let rawSeed: number | string;
+    if (seedInput !== undefined && seedInput !== null && seedInput !== '' && (typeof seedInput === 'number' || typeof seedInput === 'string')) {
+        rawSeed = seedInput;
+    } else {
         const rawProp = props.seed !== undefined && props.seed !== null && props.seed !== '' ? props.seed : '42';
-        const seedInt = hashSeed(typeof rawProp === 'number' ? rawProp : String(rawProp));
-        return { rng: mulberry32(seedInt), isSeeded: true, seedInt };
+        rawSeed = typeof rawProp === 'number' ? rawProp : String(rawProp);
     }
-    return { rng: cryptoRandom, isSeeded: false };
+    const seedInt = hashSeed(rawSeed);
+    return { rng: mulberry32(seedInt), seedInt };
 }
 
 export function randInt(rng: RngFn, min: number, max: number): number {

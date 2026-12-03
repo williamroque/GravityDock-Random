@@ -8,7 +8,6 @@ export const SEED_INPUT: InputDefinition = {
 };
 
 export const SEED_PROPERTIES: PropertyDefinition[] = [
-    { name: 'useSeed', label: 'Use Seed', type: 'boolean', defaultValue: false },
     { name: 'seed', label: 'Seed', type: 'string', defaultValue: '42' }
 ];
 

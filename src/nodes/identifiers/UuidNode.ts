@@ -23,11 +23,7 @@ export class UuidNode extends BaseNode {
 
     async evaluate(inputs: Record<string, any>, properties: Record<string, any>) {
         const props = unwrapProperties(properties);
-        const { rng, isSeeded } = createRng(inputs['Seed'], props);
-
-        if (!isSeeded && globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
-            return { UUID: globalThis.crypto.randomUUID() };
-        }
+        const { rng } = createRng(inputs['Seed'], props);
         return { UUID: generateSeededUuidV4(rng) };
     }
 }

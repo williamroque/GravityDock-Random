@@ -1,9 +1,9 @@
-import { BaseNode } from '@gravitydock/types';
+import { ExecuteNode } from '@gravitydock/types';
 import { RandomSeedCategory } from '../../categories';
 import { cryptoRandomUint32, hashSeed } from '../../utils/prng';
 import { unwrapProperties } from '../../utils/properties';
 
-export class SeedNode extends BaseNode {
+export class SeedNode extends ExecuteNode {
     readonly category = RandomSeedCategory;
     readonly typeId = 'random:seed';
     readonly displayName = 'Seed';
